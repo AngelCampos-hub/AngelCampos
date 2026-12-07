@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Salud | Sistema Clínico Integral</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/menu.js" defer></script>
+</head>
+
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- CABECERA STICKY (Igual a tus wireframes: CONECTA SALUD | INICIO | HISTORIAL | MENÚ) -->
+  <header class="cabecera">
+    <div class="contenedor barra">
+      <a class="marca" href="#inicio" aria-label="Conecta Salud, ir al inicio">
+        <span class="icono-marca" aria-hidden="true">+</span>
+        <span>CONECTA SALUD</span>
+      </a>
+
+      <button id="boton-menu" class="hamburguesa" type="button" aria-controls="navegacion" aria-expanded="false" aria-label="Abrir menú">
+        <span class="lineas" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span id="texto-menu">Menú</span>
+      </button>
+
+      <nav id="navegacion" class="navegacion" aria-label="Navegación principal">
+        <ul class="menu">
+          <li><a href="#pacientes">Pacientes</a></li>
+          <li><a href="#administradores">Administradores</a></li>
+          <li><a href="#doctores">Doctores</a></li>
+          <li>
+            <details class="desplegable">
+              <summary>Sedes</summary>
+              <ul class="submenu">
+                <li><a href="#tabla-sedes">Monterrico</a></li>
+                <li><a href="#tabla-sedes">Villarrica</a></li>
+                <li><a href="#tabla-sedes">San Isidro</a></li>
+                <li><a href="#tabla-sedes">San Miguel</a></li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- HERO INSTITUCIONAL (De tu dibujo: "Somos una clínica especializada con más de 60 años de experiencia") -->
+    <section id="inicio" class="hero contenedor dos-columnas" aria-labelledby="titulo-principal">
+      <div>
+        <p class="etiqueta">Red Clínica · Sistema Accesible</p>
+        <h1 id="titulo-principal">“Somos una clínica especializada con más de 60 años de experiencia”</h1>
+        <p>Plataforma unificada para pacientes, administradores y médicos. Consulta sedes disponibles, gestiona historiales clínicos, administra el inventario y atiende citas virtuales.</p>
+        <div class="acciones-hero">
+          <a class="boton" href="#pacientes">Ver Sedes y Citas</a>
+          <a class="boton-secundario" href="#tutorial-pasos">Tutorial Guía Paso a Paso</a>
+        </div>
+      </div>
+      <figure class="caja-ilustracion">
+        <div class="ilustracion-clinica">
+          <span class="cruz-medica">+</span>
+          <strong>CONECTA SALUD</strong>
+          <span>Atención Integral • 4 Sedes</span>
+        </div>
+        <figcaption>Portal médico accesible para pacientes, administradores y doctores.</figcaption>
+      </figure>
+    </section>
+
+    <!-- =========================================================
+         SEGMENTO 1: PACIENTES
+         (Sedes disponibles, Tutorial paso a paso, Aviso de fechas)
+         ========================================================= -->
+    <section id="pacientes" class="seccion contenedor" aria-labelledby="titulo-pacientes">
+      <div class="encabezado-seccion">
+        <p class="etiqueta">Segmento 1 · Público Objetivo</p>
+        <h2 id="titulo-pacientes">Portal del Paciente</h2>
+      </div>
+
+      <!-- Tutorial Paso a Paso (Sin videos, solo guía estructurada) -->
+      <div id="tutorial-pasos" class="tarjetas">
+        <article class="tarjeta">
+          <span class="numero">Paso 01</span>
+          <h3>Elige tu Sede y Especialidad</h3>
+          <p>Selecciona entre Monterrico, Villarrica, San Isidro o San Miguel según la especialidad que necesites.</p>
+        </article>
+        <article class="tarjeta">
+          <span class="numero">Paso 02</span>
+          <h3>Verifica Fechas y Horarios</h3>
+          <p>Revisa los turnos disponibles en el calendario en tiempo real y activa tu recordatorio automático.</p>
+        </article>
+        <article class="tarjeta">
+          <span class="numero">Paso 03</span>
+          <h3>Recibe Aviso de Cita</h3>
+          <p>Confirma tu reserva y recibe alertas preventivas antes de tu consulta presencial o virtual.</p>
+        </article>
+      </div>
+
+      <!-- Sistema de Aviso de Fechas y Sedes Disponibles -->
+      <div class="panel-blanco mt-2">
+        <div class="barra-panel">
+          <h3>Sedes Disponibles y Sistema de Aviso de Fechas</h3>
+          <span class="insignia-verde">Recordatorios Activos</span>
+        </div>
+
+        <form id="form-aviso-paciente" class="formulario-inline">
+          <div>
+            <label for="sede-paciente">Selecciona Sede:</label>
+            <select id="sede-paciente" required>
+              <option value="Monterrico">Monterrico</option>
+              <option value="Villarrica">Villarrica</option>
+              <option value="San Isidro">San Isidro</option>
+              <option value="San Miguel">San Miguel</option>
+            </select>
+          </div>
+          <div>
+            <label for="fecha-aviso">Fecha deseada:</label>
+            <input type="date" id="fecha-aviso" value="2026-12-05" required>
+          </div>
+          <div>
+            <label for="correo-aviso">Correo para aviso:</label>
+            <input type="email" id="correo-aviso" placeholder="paciente@correo.com" required>
+          </div>
+          <button type="submit" class="boton">Activar Aviso</button>
+        </form>
+        <p id="mensaje-aviso" class="alerta-exito" hidden></p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SEGMENTO 2: ADMINISTRADORES (Basado en tu Pantalla 2)
+         (Sistema accesible, Historial de búsqueda, Gestión de inventario y Tabla de Sedes/Horarios)
+         ========================================================= -->
+    <section id="administradores" class="seccion-alterna" aria-labelledby="titulo-admin">
+      <div class="contenedor">
+        <div class="encabezado-seccion">
+          <p class="etiqueta">Segmento 2 · Pantalla 2</p>
+          <h2 id="titulo-admin">Panel de Administradores</h2>
+          <div class="controles-accesibilidad">
+            <span>Sistema Accesible:</span>
+            <button type="button" id="btn-texto-grande" class="boton-mini">Aumentar Texto (A+)</button>
+            <button type="button" id="btn-alto-contraste" class="boton-mini">Alto Contraste</button>
+          </div>
+        </div>
+
+        <!-- Ficha de Paciente + Historial Clínico + Buscador (Tal cual tu dibujo) -->
+        <div class="dos-columnas-admin">
+          <!-- Izquierda: Datos del Paciente + Botón MODIFICAR -->
+          <article class="panel-blanco">
+            <div class="ficha-persona">
+              <div class="avatar-caja" aria-hidden="true">👤</div>
+              <form id="form-ficha-admin" class="campos-ficha">
+                <label>Nombre: <input type="text" id="adm-nombre" value="Carlos Alberto"></label>
+                <label>Apellido: <input type="text" id="adm-apellido" value="Mendoza Ríos"></label>
+                <label>DNI: <input type="text" id="adm-dni" value="45891230" maxlength="8"></label>
+                <label>Correo: <input type="email" id="adm-correo" value="cmendoza@gmail.com"></label>
+                <label>Fecha Atendida: <input type="text" id="adm-fecha" value="05-12-2026"></label>
+                <button type="submit" class="boton">MODIFICAR</button>
+              </form>
+            </div>
+            <p id="estado-modificar" class="alerta-exito" hidden></p>
+          </article>
+
+          <!-- Derecha: Buscador + Historial Clínico + Gestión de Inventario -->
+          <article class="panel-blanco">
+            <div class="buscador-caja">
+              <label for="buscar-persona" class="sr-only">Buscar nombre de persona en historial</label>
+              <input type="search" id="buscar-persona" placeholder="🔍 Buscar nombre persona o examen...">
+            </div>
+
+            <div id="resultado-historial" class="caja-historial">
+              <h3>HISTORIAL CLÍNICO</h3>
+              <p><strong>Toxicología:</strong> <span id="hist-examen">Análisis completo de sangre</span></p>
+              <p><strong>Resultado:</strong> <span id="hist-resultado">Negativo / Valores normales</span></p>
+              <p><strong>Medicamentos:</strong> <span id="hist-medicamentos">Paracetamol 500mg (12 unid.)</span></p>
+            </div>
+
+            <!-- Gestión de Inventario Clínico -->
+            <div class="inventario-caja">
+              <h4>Gestión de Inventario Clínico</h4>
+              <div class="fila-inventario">
+                <span id="nombre-insumo">Kit Toxicología / Insumos</span>
+                <div class="controles-stock">
+                  <button type="button" id="btn-restar-stock" class="boton-mini" aria-label="Disminuir stock">-</button>
+                  <strong id="stock-actual">48</strong> unid.
+                  <button type="button" id="btn-sumar-stock" class="boton-mini" aria-label="Aumentar stock">+</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Tabla inferior de tu wireframe: TOXICOLOGÍA | RAYOS X | ODONTOLOGÍA + Sedes y Horarios -->
+        <div id="tabla-sedes" class="panel-blanco mt-2">
+          <div class="barra-especialidades">
+            <div class="tabs-especialidad" role="tablist">
+              <button type="button" class="tab-esp activa" data-esp="Toxicología">TOXICOLOGÍA</button>
+              <button type="button" class="tab-esp" data-esp="Rayos X">RAYOS X</button>
+              <button type="button" class="tab-esp" data-esp="Odontología">ODONTOLOGÍA</button>
+            </div>
+            <input type="search" id="filtro-sede" placeholder="🔍 Sedes y fechas..." aria-label="Filtrar sedes y fechas">
+          </div>
+
+          <div class="tabla-responsiva">
+            <table class="tabla-clinica">
+              <thead>
+                <tr>
+                  <th>Sede (<span id="esp-seleccionada">Toxicología</span>)</th>
+                  <th>Fecha</th>
+                  <th>Turno 1</th>
+                  <th>Turno 2</th>
+                  <th>Turno 3</th>
+                  <th>Turno 4</th>
+                </tr>
+              </thead>
+              <tbody id="cuerpo-tabla-sedes">
+                <tr>
+                  <td><strong>MONTERRICO</strong></td>
+                  <td>05-12-2026</td>
+                  <td><button type="button" class="hora-btn">9:00 am</button></td>
+                  <td><button type="button" class="hora-btn">10:00 am</button></td>
+                  <td><button type="button" class="hora-btn">11:00 am</button></td>
+                  <td><button type="button" class="hora-btn">01:30 pm</button></td>
+                </tr>
+                <tr>
+                  <td><strong>VILLARRICA</strong></td>
+                  <td>05-12-2026</td>
+                  <td><button type="button" class="hora-btn">9:00 am</button></td>
+                  <td><button type="button" class="hora-btn">10:00 am</button></td>
+                  <td><button type="button" class="hora-btn">11:00 am</button></td>
+                  <td><button type="button" class="hora-btn">01:30 pm</button></td>
+                </tr>
+                <tr>
+                  <td><strong>SAN ISIDRO</strong></td>
+                  <td>05-12-2026</td>
+                  <td><button type="button" class="hora-btn">9:00 am</button></td>
+                  <td><button type="button" class="hora-btn">10:00 am</button></td>
+                  <td><button type="button" class="hora-btn">11:00 am</button></td>
+                  <td><button type="button" class="hora-btn">01:30 pm</button></td>
+                </tr>
+                <tr>
+                  <td><strong>SAN MIGUEL</strong></td>
+                  <td>05-12-2026</td>
+                  <td><button type="button" class="hora-btn">9:00 am</button></td>
+                  <td><button type="button" class="hora-btn">10:00 am</button></td>
+                  <td><button type="button" class="hora-btn">11:00 am</button></td>
+                  <td><button type="button" class="hora-btn">01:30 pm</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SEGMENTO 3: DOCTORES / MÉDICOS (Basado en tu Pantalla 3)
+         (Mensajería de consejos, Contador de pacientes y Citas virtuales)
+         ========================================================= -->
+    <section id="doctores" class="seccion contenedor" aria-labelledby="titulo-doctores">
+      <div class="encabezado-seccion">
+        <p class="etiqueta">Segmento 3 · Pantalla 3</p>
+        <h2 id="titulo-doctores">Portal de Doctores</h2>
+      </div>
+
+      <!-- Contador de Pacientes en tiempo real -->
+      <div class="tarjetas mb-2">
+        <article class="tarjeta">
+          <span class="numero">Contador en Vivo</span>
+          <h3 id="contador-total">4 Pacientes</h3>
+          <p>Total asignados en la jornada de hoy.</p>
+        </article>
+        <article class="tarjeta">
+          <span class="numero">Atendidos</span>
+          <h3 id="contador-respondidos">2 Respondidos</h3>
+          <p>Consejos médicos enviados correctamente.</p>
+        </article>
+        <article class="tarjeta">
+          <span class="numero">Por Atender</span>
+          <h3 id="contador-pendientes">2 Pendientes</h3>
+          <p>Pacientes esperando respuesta del doctor.</p>
+        </article>
+      </div>
+
+      <!-- Dos bloques inferiores de tu Pantalla 3: RESPONDER (Mensajería) + INICIAR LLAMADA (Cita Virtual) -->
+      <div class="dos-columnas">
+        <!-- Izquierda: Mensajería de Consejos (Paciente 01..04 con estado NO / RESPONDIDO) -->
+        <article class="panel-blanco">
+          <div class="barra-panel">
+            <h3>✉️ Mensajería de Consejos (Responder)</h3>
+          </div>
+          <ul id="lista-pacientes-doc" class="lista-mensajes">
+            <li class="item-paciente" data-estado="no">
+              <span><strong>Paciente 01</strong> — Consulta sobre dosis</span>
+              <button type="button" class="estado-pill pendiente">● NO</button>
+            </li>
+            <li class="item-paciente" data-estado="respondido">
+              <span><strong>Paciente 02</strong> — Control preventivo</span>
+              <button type="button" class="estado-pill listo">● RESPONDIDO</button>
+            </li>
+            <li class="item-paciente" data-estado="no">
+              <span><strong>Paciente 03</strong> — Resultados de laboratorio</span>
+              <button type="button" class="estado-pill pendiente">● NO</button>
+            </li>
+            <li class="item-paciente" data-estado="respondido">
+              <span><strong>Paciente 04</strong> — Seguimiento tratamiento</span>
+              <button type="button" class="estado-pill listo">● RESPONDIDO</button>
+            </li>
+          </ul>
+          <p class="nota-pequena">Haz clic en el estado de cada paciente para enviar consejo médico y actualizar el contador.</p>
+        </article>
+
+        <!-- Derecha: Iniciar Llamada / Programar Cita Virtual (Hora, Fecha, Botón CREAR) -->
+        <article class="panel-blanco">
+          <div class="barra-panel">
+            <h3>📞 Iniciar Llamada / Cita Virtual</h3>
+          </div>
+          <form id="form-cita-virtual" class="campos-ficha">
+            <label for="cita-paciente">Paciente asignado:</label>
+            <input type="text" id="cita-paciente" placeholder="Ej: Paciente 01 - Ana Torres" required>
+
+            <label for="cita-hora">Programar Hora:</label>
+            <input type="time" id="cita-hora" value="10:30" required>
+
+            <label for="cita-fecha">Programar Fecha:</label>
+            <input type="date" id="cita-fecha" value="2026-12-07" required>
+
+            <button type="submit" class="boton">CREAR CITA VIRTUAL</button>
+          </form>
+          <div id="sala-virtual-activa" class="alerta-exito" hidden></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- PIE DE PÁGINA (De tu Pantalla 3: © 2026 CONECTA SALUD | conectasalud@gmail.com) -->
+  <footer class="pie">
+    <div class="contenedor barra-footer">
+      <p><strong>© 2026 CONECTA SALUD</strong> · Clínica Especializada</p>
+      <p>Contacto: conectasalud@gmail.com</p>
+    </div>
+  </footer>
+</body>
+
+</html>
